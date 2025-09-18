@@ -5,6 +5,7 @@ import "./LoginPages.css";
 const LoginPage = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState(""); // ✅ success state
   const [showReset, setShowReset] = useState(false);
   const [resetData, setResetData] = useState({
     email: "",
@@ -12,6 +13,7 @@ const LoginPage = () => {
     confirmPassword: "",
   });
   const [resetError, setResetError] = useState("");
+  const [resetSuccess, setResetSuccess] = useState(""); // ✅ reset success
   const [resetLoading, setResetLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -23,6 +25,7 @@ const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccess("");
 
     try {
       const res = await fetch("http://localhost:5000/login", {
@@ -35,9 +38,10 @@ const LoginPage = () => {
       if (!data.success) {
         setError(data.error || "Login failed");
       } else {
+        setSuccess("Login successful! Redirecting...");
         localStorage.setItem("fetscr_token", data.token);
         localStorage.setItem("fetscr_user", JSON.stringify(data.user));
-        navigate("/home");
+        setTimeout(() => navigate("/home"), 1500); // wait to show success
       }
     } catch (err) {
       setError("Server error: " + err.message);
@@ -52,6 +56,7 @@ const LoginPage = () => {
   const handleResetSubmit = async (e) => {
     e.preventDefault();
     setResetError("");
+    setResetSuccess("");
 
     const { email, newPassword, confirmPassword } = resetData;
     if (!email || !newPassword || !confirmPassword) {
@@ -79,9 +84,11 @@ const LoginPage = () => {
       if (!data.success) {
         setResetError(data.error || "Reset failed");
       } else {
-        alert("Password reset successful. You can now login with the new password.");
-        setShowReset(false);
-        setResetData({ email: "", newPassword: "", confirmPassword: "" });
+        setResetSuccess("Password reset successful! Please login.");
+        setTimeout(() => {
+          setShowReset(false);
+          setResetData({ email: "", newPassword: "", confirmPassword: "" });
+        }, 2000);
       }
     } catch (err) {
       setResetError("Server error: " + err.message);
@@ -95,7 +102,9 @@ const LoginPage = () => {
       {!showReset ? (
         <form className="auth-card" onSubmit={handleSubmit}>
           <h2>Login</h2>
-          {error && <p className="error-text">{error}</p>}
+
+          {error && <div className="alert error">{error}</div>}
+          {success && <div className="alert success">{success}</div>}
 
           <label>
             Email
@@ -137,7 +146,9 @@ const LoginPage = () => {
       ) : (
         <form className="auth-card" onSubmit={handleResetSubmit}>
           <h2>Reset Password</h2>
-          {resetError && <p className="error-text">{resetError}</p>}
+
+          {resetError && <div className="alert error">{resetError}</div>}
+          {resetSuccess && <div className="alert success">{resetSuccess}</div>}
 
           <label>
             Email

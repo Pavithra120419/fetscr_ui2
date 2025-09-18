@@ -1,5 +1,18 @@
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Container */
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Tahoma, sans-serif;
   text-align: center;
   background: #f5f7fa;
   margin: 0;
@@ -9,36 +22,46 @@ body {
 .subscription-container {
   max-width: 1000px;
   margin: 0 auto;
+  animation: fadeInUp 0.8s ease;
 }
 
-h1 {
-  color: #333;
+.subscription-container h1 {
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
 }
 
+/* Plans grid */
 .plans {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 25px;
   margin-top: 40px;
   flex-wrap: wrap;
 }
 
+/* Plan cards */
 .plan {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px 20px;
   width: 270px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.9s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .plan:hover {
-  transform: scale(1.05);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 .plan h2 {
-  color: #007bff;
+  color: #2575fc;
+  margin-bottom: 10px;
 }
 
 .price {
@@ -48,44 +71,54 @@ h1 {
   font-weight: bold;
 }
 
+/* Inputs */
 input {
-  width: 90%;
-  padding: 8px;
-  margin: 5px 0;
+  width: 95%;
+  padding: 10px;
+  margin: 8px 0 12px;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: 6px;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
+input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 6px rgba(37, 117, 252, 0.4);
+  outline: none;
+}
+
+/* Buttons */
 button {
-  background: #007bff;
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
   color: white;
   border: none;
   padding: 10px 15px;
   font-size: 16px;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
-  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* Back button (secondary style) */
 .back-btn {
   display: inline-block;
   margin-top: 30px;
   padding: 10px 20px;
   font-size: 16px;
   background: #6c757d;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+  border-radius: 8px;
 }
 
 .back-btn:hover {
   background: #5a6268;
 }
 
+/* Pro sub-options */
 .sub-options {
   margin-top: 15px;
   text-align: left;
@@ -103,23 +136,26 @@ button:hover {
 .click-more-btn:hover {
   background: #117a8b;
 }
+
+/* Sidebar adjustment */
 .pricing-container {
-  margin-left: 240px; /* space for sidebar header */
+  margin-left: 240px;
   padding: 40px;
 }
+
 /* Tablet screens (≤ 992px) */
 @media (max-width: 992px) {
   .plans {
-    gap: 15px;
+    gap: 18px;
   }
 
   .plan {
-    width: 220px;
-    padding: 18px;
+    width: 230px;
+    padding: 20px;
   }
 
   .pricing-container {
-    margin-left: 200px; /* adjust sidebar space */
+    margin-left: 200px;
     padding: 30px;
   }
 }
@@ -127,33 +163,28 @@ button:hover {
 /* Mobile screens (≤ 768px) */
 @media (max-width: 768px) {
   .plans {
-    flex-direction: column; /* stack plans vertically */
+    flex-direction: column;
     align-items: center;
   }
 
   .plan {
-    width: 90%; /* full width */
-    padding: 15px;
-    margin-bottom: 15px;
+    width: 92%;
+    margin-bottom: 18px;
   }
 
-  input {
-    width: 100%; /* full width inputs */
-  }
-
-  button {
-    width: 100%; /* full width buttons */
+  input, button {
+    width: 100%;
   }
 
   .pricing-container {
-    margin-left: 0; /* remove sidebar space */
+    margin-left: 0;
     padding: 20px;
   }
 }
 
 /* Small phones (≤ 480px) */
 @media (max-width: 480px) {
-  h1 {
+  .subscription-container h1 {
     font-size: 22px;
   }
 
@@ -165,14 +196,9 @@ button:hover {
     font-size: 16px;
   }
 
-  button {
+  button, .back-btn {
     font-size: 14px;
     padding: 8px 12px;
-  }
-
-  .back-btn {
-    padding: 8px 12px;
-    font-size: 14px;
   }
 
   .click-more-btn {

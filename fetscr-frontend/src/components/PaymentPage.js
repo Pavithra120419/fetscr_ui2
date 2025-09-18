@@ -104,6 +104,9 @@ const PaymentPage = () => {
             <button onClick={() => setSelectedPaymentMethod("upi")}>
               Pay with UPI
             </button>
+            <button className="back-btn" onClick={() => navigate(-1)}>
+        ⬅ Back
+      </button>
           </div>
         </>
       )}
@@ -133,6 +136,12 @@ const PaymentPage = () => {
               <button onClick={() => setSelectedUpiPlatform("Google Pay")}>
                 Google Pay
               </button>
+              <button onClick={() => setSelectedPaymentMethod("Paytm")}>
+                Paytm
+              </button>
+               <button onClick={() => setSelectedPaymentMethod("BHIM")}>
+                BHIM
+              </button>
               <button onClick={() => setSelectedPaymentMethod(null)}>Back</button>
             </>
           )}
@@ -160,9 +169,7 @@ const PaymentPage = () => {
         </div>
       )}
 
-      <button className="back-btn" onClick={() => navigate(-1)}>
-        ⬅ Back
-      </button>
+      
     </div>
   );
 };

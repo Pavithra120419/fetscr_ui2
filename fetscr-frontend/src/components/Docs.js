@@ -4,7 +4,7 @@ import "./Docs.css";
 export default function Docs() {
   return (
     <div className="docs-container">
-      <h1 className="docs-title">📘 Fetscr Documentation</h1>
+      <h1 className="docs-title">Fetscr Documentation</h1>
       <p className="docs-intro">
         Welcome to the Fetscr Docs! Here you’ll find everything you need to get started
         with scraping data using our platform.

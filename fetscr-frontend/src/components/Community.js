@@ -67,7 +67,7 @@ export default function Community() {
         
 
         {/* Learning Resources */}
-        <div className="community-card">
+        <div className="community-card learning-resources">
           <h2>📘 Learning Resources</h2>
           <p>Boost your skills with community-driven resources:</p>
           <ul>
